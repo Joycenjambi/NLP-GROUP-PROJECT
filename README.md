@@ -1,64 +1,32 @@
-End-to-End NLP Pipeline
+# Group 1 CDS 3400 Local News NLP Project
 
- Project Overview
+This repository is being reworked to match the Group 1 assignment: **Kenyan local news articles**. The earlier TweetEval sentiment dataset and its analyses are retained only as historical coursework material; they are not evidence for the Group 1 local-news tasks.
 
-This project implements an end-to-end Natural Language Processing (NLP) pipeline using a sentiment analysis corpus. It demonstrates techniques covered in CDS 3400, including text preprocessing, language modelling, POS tagging, text classification, parsing, semantics, deep learning, Transformers, and NLP applications and ethics.
+## Project layout
 
- Dataset
+- `data/kna_headlines.csv` — a small, source-linked KNA headline corpus. The headlines are short text excerpts, not full article reproductions.
+- `data/kna_pos_sentences.csv` — ten short sentences from KNA stories with manual Penn Treebank tags for Task 3.
+- `src/analyze.py` — reproducible standard-library analysis for preprocessing, morphology examples, bigram MLE and smoothed perplexity, Naive Bayes classification, and PPMI.
+- `report/Group1_CDS3400_Project.md` — editable Markdown source for the report.
+- `report/Group1_CDS3400_Project.docx` — combined Word report organized around Tasks 1–9.
+- `report/Group1_CDS3400_Project.pdf` — PDF copy for quick viewing and printing.
+- `src/export_docx.py` — regenerate the Word report from the Markdown source.
+- `legacy/` — original TweetEval work retained for reference.
 
-We use the TweetEval Sentiment Dataset, a publicly available research dataset provided by Cardiff NLP.
+## Run the analysis
 
-The dataset contains English tweets labelled into three sentiment categories:
+From the repository root, run:
 
-- `0` – Negative
-- `1` – Neutral
-- `2` – Positive
-
-The original dataset contains training, validation and testing splits. We removed 26 exact duplicate records during preprocessing, leaving 59,873 records.
-
-Dataset Source
-
-https://huggingface.co/datasets/cardiffnlp/tweet_eval
-
-Preprocessed Dataset
-
-The shared dataset is located in:
-
-`dataset/TweetEval_Preprocessed_Master.csv.gz`
-
-It contains:
-
-- Original tweet text
-- Sentiment label
-- Dataset split
-- Sentiment category
-- Cleaned text
-- Tokens
-- Stems
-- Lemmas
-- POS tags
-
-Loading the Dataset
-
-Install the required library:
-
-```python
-!pip install pandas
+```bash
+python3 src/analyze.py
 ```
 
-Load the compressed CSV:
+The analysis script writes derived tables into `outputs/`. Regenerate the Word and PDF reports with `python3 src/export_docx.py`; report export uses Mistune and LibreOffice.
 
-```python
-import pandas as pd
-import json
+## Important corpus limitation
 
-df = pd.read_csv("dataset/TweetEval_Preprocessed_Master.csv.gz")
+The included modeling corpus uses 38 KNA headlines; the POS appendix adds ten short sentences from KNA stories. The headlines fit the brief's short-text format, but they are fragments and do not make a representative article corpus. For the final submission, verify every source page and confirm with the lecturer whether headlines are sufficient for the assigned local-news domain; if needed, extend the main corpus with short article sentences or paragraphs and rerun the analysis. The classifier labels here represent **development / service / achievement** versus **risk / problem / concern** headline framing, not factual truth or the overall sentiment of a whole article.
 
- Convert JSON columns back into Python lists
-list_columns = ["tokens", "stems", "lemmas", "pos_tags"]
+## Historical files
 
-for column in list_columns:
-    df[column] = df[column].apply(json.loads)
-
-print(df.head())
-```
+The former TweetEval dataset and notebooks are moved under `legacy/` to avoid confusing them with the assigned local-news project. They can inform implementation choices, but their outputs should not be presented as Group 1 local-news results.

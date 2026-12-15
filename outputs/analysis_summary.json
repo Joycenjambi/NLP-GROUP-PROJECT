@@ -1,0 +1,101 @@
+{
+  "corpus_items": 38,
+  "label_counts": {
+    "development": 22,
+    "concern": 16
+  },
+  "token_count": 308,
+  "vocabulary_size": 235,
+  "language_model": {
+    "train_headlines": 28,
+    "test_headlines": 10,
+    "vocabulary": 178,
+    "token_predictions": 103,
+    "unseen_test_bigrams": 98,
+    "unsmoothed_perplexity": "Infinity",
+    "add_one_perplexity": 175.31228983625425,
+    "bigram_examples": [
+      {
+        "bigram": "county launches",
+        "count": 1,
+        "context_count": 7,
+        "mle_probability": 0.14285714285714285
+      },
+      {
+        "bigram": "as more",
+        "count": 1,
+        "context_count": 3,
+        "mle_probability": 0.3333333333333333
+      },
+      {
+        "bigram": "to repair",
+        "count": 1,
+        "context_count": 6,
+        "mle_probability": 0.16666666666666666
+      }
+    ]
+  },
+  "classification": {
+    "train_items": 28,
+    "test_items": 10,
+    "test_accuracy": 0.9,
+    "development_precision": 0.8571428571428571,
+    "development_recall": 1.0,
+    "development_f1": 0.923076923076923,
+    "misclassified_examples": [
+      {
+        "id": "35",
+        "headline": "PS Health call for collaboration with CHPs to tackle waterborne diseases",
+        "actual": "concern",
+        "predicted": "development"
+      }
+    ]
+  },
+  "ppmi": [
+    {
+      "word_1": "county",
+      "word_2": "launches",
+      "count_1": 8,
+      "count_2": 4,
+      "cooccurrence_headlines": 1,
+      "pmi": 0.248,
+      "ppmi": 0.248
+    },
+    {
+      "word_1": "residents",
+      "word_2": "water",
+      "count_1": 2,
+      "count_2": 1,
+      "cooccurrence_headlines": 1,
+      "pmi": 4.248,
+      "ppmi": 4.248
+    },
+    {
+      "word_1": "road",
+      "word_2": "rural",
+      "count_1": 3,
+      "count_2": 1,
+      "cooccurrence_headlines": 1,
+      "pmi": 3.663,
+      "ppmi": 3.663
+    },
+    {
+      "word_1": "farmers",
+      "word_2": "seeds",
+      "count_1": 2,
+      "count_2": 1,
+      "cooccurrence_headlines": 1,
+      "pmi": 4.248,
+      "ppmi": 4.248
+    },
+    {
+      "word_1": "health",
+      "word_2": "services",
+      "count_1": 2,
+      "count_2": 1,
+      "cooccurrence_headlines": 1,
+      "pmi": 4.248,
+      "ppmi": 4.248
+    }
+  ]
+}
